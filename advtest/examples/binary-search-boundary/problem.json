@@ -1,0 +1,18 @@
+{
+  "title": "First Not Less",
+  "statement": "Given a sorted array and q queries x, print the zero-based index of the first array value greater than or equal to x, or -1 if no such value exists.",
+  "topic": "binary_search",
+  "constraints": {
+    "n": {"min": 1, "max": 100},
+    "q": {"min": 1, "max": 100},
+    "a": {"min": -1000, "max": 1000, "count": "n", "kind": "int"},
+    "x": {"min": -2000, "max": 2000, "count": "q", "kind": "int"}
+  },
+  "input_format": ["{n} {q}", "{a:space}", "{x:space}"],
+  "misconception_overrides": {
+    "offbyone_binary": {"n": 3, "q": 3, "a": [-5, 2, 9], "x": [-5, 9, 10]}
+  },
+  "time_limit_ms": 2000,
+  "intended": "intended.cpp",
+  "candidates": ["wrong.cpp"]
+}

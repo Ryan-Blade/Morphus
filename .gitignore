@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+advtest/data/*.sqlite3
+advtest/data/*.db
+.advtest-build/
+build/
+dist/
+*.egg-info/

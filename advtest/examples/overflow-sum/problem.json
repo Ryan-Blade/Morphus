@@ -1,0 +1,16 @@
+{
+  "title": "Wide Integer Sum",
+  "statement": "Given n integers, print their sum. Values may be large enough that the sum exceeds a signed 32-bit integer.",
+  "topic": "math",
+  "constraints": {
+    "n": {"min": 1, "max": 200000},
+    "a": {"min": -1000000000, "max": 1000000000, "count": "n", "kind": "int"}
+  },
+  "input_format": ["{n}", "{a:space}"],
+  "misconception_overrides": {
+    "overflow_int_sum": {"n": 3, "a": [1000000000, 1000000000, 1000000000]}
+  },
+  "time_limit_ms": 2000,
+  "intended": "intended.cpp",
+  "candidates": ["wrong.cpp"]
+}

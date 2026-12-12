@@ -1,0 +1,17 @@
+{
+  "title": "Minimum Coin Count (C++)",
+  "statement": "Given n positive coin denominations and an amount, print the minimum number of coins needed, or -1 if it cannot be formed.",
+  "topic": "dp",
+  "constraints": {
+    "n": {"min": 1, "max": 20},
+    "coins": {"min": 1, "max": 100, "count": "n", "kind": "int"},
+    "amount": {"min": 1, "max": 10000, "kind": "int"}
+  },
+  "input_format": ["{n} {amount}", "{coins:space}"],
+  "misconception_overrides": {
+    "greedy_not_optimal": {"coins": [1, 3, 4], "amount": 6}
+  },
+  "time_limit_ms": 3000,
+  "intended": "intended.cpp",
+  "candidates": ["wrong.cpp"]
+}

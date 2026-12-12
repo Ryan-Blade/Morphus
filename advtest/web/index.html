@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>ADV-TEST — Offline Test Workbench</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="ADV-TEST home">
+      <span class="owl-mark" aria-hidden="true">(o,.)</span>
+      <span><strong>ADV-TEST</strong><small>offline test workbench</small></span>
+    </a>
+    <div class="service-state"><span class="status-dot" aria-hidden="true"></span><span id="service-status" role="status">Checking local engine…</span></div>
+  </header>
+
+  <main class="workbench">
+    <section class="editor-column" aria-label="Problem and solution editors">
+      <div class="section-heading">
+        <div><p class="eyebrow">01 / INPUT</p><h1>Build a test plan</h1></div>
+        <div class="control-row compact">
+          <label>Seed <input id="seed" type="number" value="42" step="1"></label>
+          <label>Random cases <input id="case-count" type="number" value="3" min="0" max="100" step="1"></label>
+        </div>
+      </div>
+
+      <label class="editor-label" for="problem-json">Problem statement and constraints <span>JSON</span></label>
+      <textarea id="problem-json" class="editor problem-editor" spellcheck="false" aria-describedby="problem-help"></textarea>
+      <p class="hint" id="problem-help">Edit or paste a problem object. Input templates use <code>{n}</code> and <code>{a:space}</code>.</p>
+
+      <div class="code-editors">
+        <div class="editor-card">
+          <div class="editor-title"><label for="reference-code">Reference solution</label><span class="role-tag reference-tag">INTENDED</span></div>
+          <textarea id="reference-code" class="editor code-editor" spellcheck="false" aria-label="Reference solution code"></textarea>
+        </div>
+        <div class="editor-card">
+          <div class="editor-title"><label for="candidate-code">Candidate solution</label><span class="role-tag candidate-tag">CHALLENGER</span></div>
+          <textarea id="candidate-code" class="editor code-editor" spellcheck="false" aria-label="Candidate solution code"></textarea>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="select-label">Language
+          <select id="language"><option value="cpp">C++</option><option value="python">Python</option></select>
+        </label>
+        <label class="check-label"><input id="remember-solution" type="checkbox" checked> Remember passing reference locally</label>
+        <label class="check-label"><input id="minimize-failures" type="checkbox" checked> Minimize one mismatch per candidate</label>
+      </div>
+      <div class="action-row">
+        <button id="analyze-button" class="button secondary">Analyze</button>
+        <button id="generate-button" class="button secondary">Generate tests</button>
+        <button id="validate-button" class="button primary">Validate code</button>
+      </div>
+      <div class="draft-row">
+        <label for="draft-topic">Draft a problem</label>
+        <select id="draft-topic">
+          <option value="math">Math / arrays</option>
+          <option value="binary_search">Binary search</option>
+          <option value="greedy">Greedy / dynamic programming</option>
+        </select>
+        <button id="draft-button" class="button quiet">Generate draft + solution</button>
+      </div>
+      <p id="activity" class="activity" role="status" aria-live="polite">Ready. Inputs stay on this machine.</p>
+    </section>
+
+    <aside class="results-column" aria-label="Analysis and test results">
+      <div class="results-heading"><div><p class="eyebrow">02 / RESULTS</p><h2>Validation panel</h2></div><span class="offline-badge">LOCAL ONLY</span></div>
+      <div id="report-link-wrap" class="report-link-wrap" hidden>
+        <a id="report-link" class="report-link" href="#" target="_blank" rel="noreferrer">Open local report ↗</a>
+      </div>
+      <div id="results" class="results-content" aria-live="polite">
+        <div class="empty-state"><span class="empty-icon" aria-hidden="true">◇</span><h3>Ready when you are</h3><p>Analyze assumptions, generate misconception-grounded cases, then validate the candidate.</p></div>
+      </div>
+    </aside>
+  </main>
+  <footer><span>ADV-TEST · deterministic core · no CDN assets</span><a href="/api/health">API health</a></footer>
+</body>
+</html>
